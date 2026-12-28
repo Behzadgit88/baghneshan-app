@@ -8,7 +8,7 @@ import 'models.dart';
 import 'util.dart';
 
 String projectCsv(Project p) {
-  final b = StringBuffer('﻿');
+  final b = StringBuffer('\uFEFF');
   b.writeln('tree_number,row_number,tree_in_row,latitude,longitude,status');
   for (final t in p.trees) {
     b.writeln(
@@ -59,11 +59,6 @@ String projectSummaryText(Project p) {
   b.writeln('باقی‌مانده: ${fa('${p.remainingCount}')}');
   b.writeln('پیشرفت: ${fa(p.percent.toStringAsFixed(1))}٪');
   return b.toString();
-}
-
-String _safeName(String s) {
-  final t = s.replaceAll(RegExp(r'[^\w؀-ۿ]+'), '_');
-  return t.isEmpty ? 'project' : t;
 }
 
 Future<void> shareProjectFile(Project p, String kind) async {
