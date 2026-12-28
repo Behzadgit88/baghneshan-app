@@ -15,7 +15,7 @@ class ProjectsScreen extends StatelessWidget {
 
   Future<void> _restore(BuildContext context) async {
     try {
-      final r = await FilePicker.platform.pickFiles(withData: true);
+      final r = await FilePicker.pickFiles(withData: true);
       if (r == null || r.files.isEmpty) return;
       final f = r.files.single;
       final bytes = f.bytes ?? await File(f.path!).readAsBytes();
