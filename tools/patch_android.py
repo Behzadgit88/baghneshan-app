@@ -36,7 +36,7 @@ print("AndroidManifest.xml به‌روز شد.")
 # ---------------------------------------------------------------- gradle
 KTS_SIGNING = '''    // BaghNeshan: release signing from android/key.properties (created from CI secrets)
     val bnKeyPropsFile = rootProject.file("key.properties")
-    val bnKeyProps = java.util.Properties()
+    val bnKeyProps = Properties()
     if (bnKeyPropsFile.exists()) {
         bnKeyPropsFile.inputStream().use { bnKeyProps.load(it) }
     }
@@ -80,6 +80,11 @@ GROOVY_SIGNING_USE = '''// BaghNeshan: use release key when configured, otherwis
 def patch_gradle(path: Path, kts: bool) -> None:
     t = path.read_text(encoding="utf-8")
     changed = False
+
+    # import لازم برای Properties (بدون import، نام java در اسکریپت به افزونهٔ java گریدل اشاره می‌کند)
+    if kts and "import java.util.Properties" not in t:
+        t = "import java.util.Properties\n\n" + t
+        changed = True
 
     # compileSdk: در ماژول app صریحاً حداقل ۳۶
     if "BaghNeshan: compileSdk" not in t:
