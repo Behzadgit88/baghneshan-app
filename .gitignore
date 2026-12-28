@@ -1,0 +1,12 @@
+.dart_tool/
+.packages
+build/
+*.iml
+.idea/
+android/
+pubspec.lock
+
+# فایل‌هایی که زمان بیلد از منابع مخزن ساخته می‌شوند
+assets/fonts/
+assets/beep.wav
+BaghNeshan.apk
