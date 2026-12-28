@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # آماده‌سازی پروژه برای ساخت:
 #   1) ساخت اسکلت اندروید با flutter create
-#   2) بازسازی assets/beep.wav از نسخهٔ base64 موجود در مخزن
+#   2) بازسازی assets/beep.wav از نسخهٔ فشرده‌شدهٔ gzip+base64 موجود در مخزن
 #   3) دریافت فونت وزیرمتن از نسخهٔ ثابت (commit مشخص) با بررسی SHA-256
 #   4) آماده‌سازی امضای release در صورت وجود Secrets
 #   5) پچ AndroidManifest و فایل‌های Gradle با tools/patch_android.py
@@ -10,8 +10,8 @@ set -euo pipefail
 flutter create --platforms=android --org com.baghneshan --project-name baghneshan .
 rm -f test/widget_test.dart
 
-# --- صدای کوتاه: فایل اصلی باینری است؛ نسخهٔ base64 در مخزن نگه داشته شده ---
-if [ -f assets/beep.wav.b64 ]; then
+# --- صدای کوتاه: فایل اصلی باینری است؛ نسخهٔ gzip+base64 در مخزن نگه داشته شده ---
+if [ -f assets/beep.wav.gz.b64 ]; then
   base64 -d assets/beep.wav.gz.b64 | gzip -dc > assets/beep.wav
 fi
 
