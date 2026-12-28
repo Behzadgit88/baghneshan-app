@@ -12,7 +12,7 @@ rm -f test/widget_test.dart
 
 # --- صدای کوتاه: فایل اصلی باینری است؛ نسخهٔ base64 در مخزن نگه داشته شده ---
 if [ -f assets/beep.wav.b64 ]; then
-  base64 -d assets/beep.wav.b64 > assets/beep.wav
+  base64 -d assets/beep.wav.gz.b64 | gzip -dc > assets/beep.wav
 fi
 
 # --- فونت وزیرمتن: نسخهٔ ثابت v33.003 به‌جای شاخهٔ متحرک master ---

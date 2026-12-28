@@ -6,7 +6,7 @@
 
 - `lib/` — کد برنامه (Flutter/Dart)
 - `test/` — تست‌های واحد (هندسه)
-- `assets/beep.wav.b64` — صدای کوتاه رسیدن (نسخهٔ base64؛ چون آپلود فایل باینری از طریق کانکتور ممکن نبود)
+- `assets/beep.wav.gz.b64` — صدای کوتاه رسیدن (wav فشرده‌شده با gzip و base64؛ چون آپلود فایل باینری از طریق کانکتور ممکن نبود)
 - `tools/prepare_build.sh` — آماده‌سازی بیلد: `flutter create`، ساخت `assets/beep.wav`، دریافت فونت وزیرمتن، امضای release
 - `tools/patch_android.py` — پچ پوشهٔ اندرویدِ تولیدشده: مجوزها، نام نمایشی، `compileSdk 36` و تنظیم امضا
 - `.github/workflows/build.yml` — ساخت APK و انتشار آن در Releases
